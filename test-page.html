@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test Page for Tab Master</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: #ececec;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Tab Test Page</h1>
+        <p>Open this in multiple tabs to test the extension injection.</p>
+        <p id="status">Waiting for extension...</p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+        <h2>Live Demonstration</h2>
+        <p>Click the button below to see the <strong>Antigravity Banner</strong> that gets injected into every tab
+            during a broadcast.</p>
+        <button id="demo-btn"
+            style="background: linear-gradient(90deg, #4f46e5, #9333ea); color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: transform 0.2s;">
+            Simulate Injected Banner
+        </button>
+    </div>
+
+    <script>
+        document.getElementById('demo-btn').onclick = () => {
+            let div = document.getElementById('antigravity-poc-banner');
+            if (!div) {
+                div = document.createElement('div');
+                div.id = 'antigravity-poc-banner';
+                Object.assign(div.style, {
+                    position: 'fixed', top: '0', left: '0', right: '0',
+                    background: 'linear-gradient(90deg, #4f46e5, #9333ea)',
+                    color: 'white', padding: '10px', zIndex: '999999',
+                    textAlign: 'center', fontWeight: 'bold',
+                    fontFamily: 'sans-serif',
+                    boxShadow: '0 4px 15px rgba(0,0,0,0.3)',
+                    transform: 'translateY(-100%)',
+                    transition: 'transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+                });
+                document.body.prepend(div);
+                setTimeout(() => div.style.transform = 'translateY(0)', 10);
+            }
+            div.textContent = '🚀 Antigravity PoC: Message Broadcast to All Tabs!';
+
+            // Auto-hide after 5s
+            setTimeout(() => {
+                div.style.transform = 'translateY(-100%)';
+                setTimeout(() => div.remove(), 500);
+            }, 5000);
+        };
+    </script>
+</body>
+
+</html>

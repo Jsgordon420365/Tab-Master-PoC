@@ -1,0 +1,42 @@
+{
+    "mcpServers": {
+        "context7-mcp": {
+            "command": "npx",
+            "args": [
+                "-y",
+                "@upstash/context7-mcp@latest"
+            ],
+            "env": {
+                "CONTEXT7_API_KEY": ""
+            }
+        },
+        "browser-tools-mcp": {
+            "command": "node",
+            "args": [
+                "C:\\Users\\jsgor\\Projects\\browser-tools-mcp\\browser-tools-mcp\\dist\\mcp-server.js"
+            ],
+            "env": {
+                "BROWSER_TOOLS_PORT": "3025",
+                "BROWSER_TOOLS_HOST": "localhost"
+            }
+        },
+        "everything-search": {
+            "command": "python",
+            "args": [
+                "-m",
+                "mcp_server_everything_search"
+            ],
+            "env": {
+                "EVERYTHING_SDK_PATH": "C:\\Users\\jsgor\\Projects\\revoid\\sdk\\dll\\Everything64.dll"
+            }
+        },
+        "mcp-workflowy": {
+            "command": "node",
+            "args": [
+                "C:\\Users\\jsgor\\mcp-workflowy\\dist\\index.js",
+                "server",
+                "start"
+            ]
+        }
+    }
+}

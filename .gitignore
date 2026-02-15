@@ -1,0 +1,13 @@
+.env
+*.json
+!manifest.json
+!mcp.json
+*.png
+!icon.png
+*.log
+.agent
+/brain
+/logs
+/dist
+/node_modules
+.DS_Store
