@@ -18,9 +18,11 @@ const server = http.createServer((req, res) => {
         let body = '';
         req.on('data', chunk => body += chunk);
         req.on('end', () => {
-            console.log('\n[COMMAND] -> BROADCASTING:');
-            console.log(body);
             const data = JSON.parse(body);
+            if (data.type === 'READ_RESULT') {
+                lastScrape = data.data;
+            }
+            console.log(`\n[COMMAND] -> BROADCASTING: ${data.type}`);
             broadcast(data);
             res.end(JSON.stringify({ success: true }));
         });

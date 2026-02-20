@@ -36,13 +36,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     readBtn.addEventListener('click', async () => {
         log('Scanning tabs...', 'info');
         const tabs = await chrome.tabs.query({});
+        const scrapedData = [];
 
         for (const tab of tabs) {
             try {
-                // We can read property directly from the tab object for title/url
-                // But to read content, we need to inject script
                 if (tab.url.startsWith('chrome://') || tab.url.startsWith('edge://')) {
-                    log(`Skipped restricted tab: ${tab.url}`, 'info');
                     continue;
                 }
 
@@ -51,17 +49,31 @@ document.addEventListener('DOMContentLoaded', async () => {
                     func: () => {
                         return {
                             title: document.title,
+                            url: window.location.href,
                             h1: document.querySelector('h1')?.innerText || 'No H1 found',
-                            charCount: document.body.innerText.length
+                            content: document.body.innerText.substring(0, 5000) // Get more content
                         };
                     }
                 });
 
                 const info = results[0].result;
-                logTab(`[Read] ${info.title}`, `H1: ${info.h1} | Chars: ${info.charCount}`);
+                scrapedData.push(info);
+                logTab(`[Read] ${info.title}`, `H1: ${info.h1}`);
             } catch (err) {
                 log(`Error reading tab ${tab.id}: ${err.message}`, 'info');
             }
+        }
+
+        // Send to bridge
+        try {
+            await fetch('http://127.0.0.1:3027/write', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: 'READ_RESULT', data: scrapedData })
+            });
+            log('Sent to bridge!', 'success');
+        } catch (err) {
+            log('Bridge Error: ' + err.message, 'error');
         }
     });
 
